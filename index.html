@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सांस | Breathe - DIY Air Purifiers for India</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sage: #8B9F82;
+            --sage-light: #C5D4BC;
+            --sage-pale: #E8EFE5;
+            --cream: #FDFCF9;
+            --charcoal: #2C3830;
+            --charcoal-soft: #4A5850;
+            --amber: #D4A853;
+            --amber-soft: #E8C878;
+            --rose: #C9A9A6;
+            --sky: #A3C4D4;
+            --error: #B85C5C;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body.hindi { font-family: 'Noto Sans Devanagari', 'DM Sans', sans-serif; }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, var(--sage-pale) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, var(--sage-pale) 0%, transparent 40%);
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; color: var(--charcoal); }
+        .hindi h1, .hindi h2, .hindi h3 { font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 600; }
+
+        .lang-toggle {
+            position: fixed; top: 24px; right: 24px; z-index: 1000;
+            display: flex; gap: 4px; background: white; padding: 6px;
+            border-radius: 100px; box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
+
+        .lang-btn {
+            padding: 8px 16px; border: none; background: transparent;
+            font-family: inherit; font-size: 14px; cursor: pointer;
+            border-radius: 100px; transition: all 0.3s ease; color: var(--charcoal-soft);
+        }
+
+        .lang-btn.active { background: var(--sage); color: white; }
+        .lang-btn:hover:not(.active) { background: var(--sage-pale); }
+
+        nav {
+            position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+            z-index: 1000; display: flex; gap: 8px; background: white;
+            padding: 8px 12px; border-radius: 100px; box-shadow: 0 4px 32px rgba(0,0,0,0.12);
+        }
+
+        nav a {
+            padding: 10px 18px; text-decoration: none; color: var(--charcoal-soft);
+            font-size: 14px; font-weight: 500; border-radius: 100px; transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active { background: var(--sage-pale); color: var(--charcoal); }
+
+        .hero {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            padding: 60px 24px; position: relative;
+        }
+
+        .hero-breathing {
+            width: 200px; height: 200px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--sage-light), var(--sage));
+            margin-bottom: 48px; animation: breathe 4s ease-in-out infinite;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 20px 60px rgba(139, 159, 130, 0.3);
+        }
+
+        .hero-breathing svg { width: 80px; height: 80px; fill: white; opacity: 0.9; }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+
+        .hero h1 { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 16px; letter-spacing: -0.02em; }
+        .hero-subtitle { font-size: 1.25rem; color: var(--charcoal-soft); max-width: 600px; margin-bottom: 48px; }
+
+        .hero-stats { display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; }
+        .stat { text-align: center; }
+        .stat-number { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 600; color: var(--sage); line-height: 1; }
+        .stat-label { font-size: 0.875rem; color: var(--charcoal-soft); margin-top: 4px; }
+
+        .scroll-hint {
+            margin-top: 64px; display: flex; flex-direction: column; align-items: center;
+            gap: 8px; color: var(--charcoal-soft); font-size: 0.875rem; animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        section { padding: 120px 24px; max-width: 1200px; margin: 0 auto; }
+
+        .section-header { text-align: center; margin-bottom: 64px; }
+        .section-header h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 16px; }
+        .section-header p { color: var(--charcoal-soft); max-width: 600px; margin: 0 auto; }
+
+        .truth-section {
+            background: var(--charcoal); color: var(--cream);
+            margin: 0; max-width: none; position: relative; overflow: hidden;
+        }
+
+        .truth-section::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 10% 90%, rgba(139, 159, 130, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(212, 168, 83, 0.1) 0%, transparent 40%);
+        }
+
+        .truth-content { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+        .truth-section .section-header h2 { color: var(--cream); }
+        .truth-section .section-header p { color: rgba(255,255,255,0.7); }
+
+        .truth-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 48px; }
+
+        .truth-card {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; padding: 32px; transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .truth-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.08); }
+        .truth-card.myth { border-color: rgba(184, 92, 92, 0.3); }
+        .truth-card.works { border-color: rgba(139, 159, 130, 0.3); }
+
+        .truth-icon {
+            width: 48px; height: 48px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px; font-size: 1.5rem;
+        }
+
+        .truth-card.myth .truth-icon { background: rgba(184, 92, 92, 0.2); }
+        .truth-card.works .truth-icon { background: rgba(139, 159, 130, 0.2); }
+        .truth-card h3 { color: var(--cream); font-size: 1.25rem; margin-bottom: 12px; }
+        .truth-card p { color: rgba(255,255,255,0.6); font-size: 0.95rem; }
+
+        .budget-filter { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+
+        .filter-btn {
+            padding: 12px 24px; border: 2px solid var(--sage-light); background: transparent;
+            border-radius: 100px; font-family: inherit; font-size: 0.95rem;
+            cursor: pointer; transition: all 0.3s ease; color: var(--charcoal);
+        }
+
+        .filter-btn:hover { border-color: var(--sage); background: var(--sage-pale); }
+        .filter-btn.active { background: var(--sage); border-color: var(--sage); color: white; }
+
+        .builds-grid { display: grid; gap: 32px; }
+
+        .build-card {
+            background: white; border-radius: 24px; overflow: hidden;
+            box-shadow: 0 4px 32px rgba(0,0,0,0.06);
+            display: grid; grid-template-columns: 1fr 1fr;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .build-card:hover { transform: translateY(-4px); box-shadow: 0 8px 48px rgba(0,0,0,0.1); }
+        .build-card.featured { border: 2px solid var(--amber); }
+
+        .build-image {
+            background: var(--sage-pale); min-height: 300px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 32px; position: relative; overflow: hidden;
+        }
+
+        .build-image img {
+            max-width: 100%; max-height: 280px; width: auto; height: auto;
+            object-fit: contain; border-radius: 12px;
+        }
+
+        .build-content { padding: 40px; display: flex; flex-direction: column; }
+
+        .build-tier {
+            display: inline-flex; padding: 6px 14px; background: var(--sage-pale);
+            color: var(--sage); font-size: 0.75rem; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 0.05em; border-radius: 100px;
+            margin-bottom: 16px; align-self: flex-start;
+        }
+
+        .build-card.featured .build-tier { background: var(--amber-soft); color: #8B6914; }
+
+        .build-price { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
+        .build-title { font-size: 1.5rem; margin-bottom: 16px; }
+
+        .build-effectiveness {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+            padding: 16px; background: var(--sage-pale); border-radius: 12px;
+        }
+
+        .effectiveness-bar { flex: 1; height: 8px; background: rgba(139, 159, 130, 0.3); border-radius: 100px; overflow: hidden; }
+        .effectiveness-fill { height: 100%; background: var(--sage); border-radius: 100px; transition: width 0.6s ease; }
+        .effectiveness-label { font-size: 0.875rem; font-weight: 600; color: var(--sage); min-width: 60px; text-align: right; }
+
+        .build-materials { list-style: none; margin-bottom: 24px; flex: 1; }
+        .build-materials li { padding: 10px 0; border-bottom: 1px solid var(--sage-pale); display: flex; justify-content: space-between; font-size: 0.95rem; }
+        .build-materials li:last-child { border-bottom: none; }
+        .material-price { color: var(--charcoal-soft); }
+
+        .build-cta {
+            display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px;
+            background: var(--charcoal); color: white; text-decoration: none;
+            border-radius: 100px; font-weight: 500; transition: all 0.3s ease;
+            justify-content: center; border: none; cursor: pointer; font-family: inherit; font-size: 1rem;
+        }
+
+        .build-cta:hover { background: var(--sage); transform: translateX(4px); }
+
+        .build-cta.instructions-btn { background: transparent; border: 2px solid var(--charcoal); color: var(--charcoal); }
+        .build-cta.instructions-btn:hover { background: var(--charcoal); color: white; transform: none; }
+
+        .instructions-panel {
+            grid-column: 1 / -1; max-height: 0; overflow: hidden;
+            transition: max-height 0.5s ease; background: var(--sage-pale);
+        }
+
+        .instructions-panel.open { max-height: 2000px; }
+
+        .instructions-content { padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+
+        .instructions-steps { list-style: none; }
+        .instructions-steps li { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+
+        .step-number {
+            width: 32px; height: 32px; min-width: 32px; background: var(--sage);
+            color: white; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-weight: 600; font-size: 0.875rem;
+        }
+
+        .step-content h4 { font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 4px; color: var(--charcoal); }
+        .step-content p { font-size: 0.9rem; color: var(--charcoal-soft); line-height: 1.6; }
+
+        .instructions-sidebar h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; margin-bottom: 16px; color: var(--charcoal); }
+
+        .warning-box {
+            background: rgba(184, 92, 92, 0.1); border-left: 4px solid var(--error);
+            padding: 16px; border-radius: 0 12px 12px 0; margin-bottom: 24px;
+        }
+
+        .warning-box p { font-size: 0.9rem; color: var(--charcoal); }
+
+        .tip-box {
+            background: white; border-left: 4px solid var(--sage);
+            padding: 16px; border-radius: 0 12px 12px 0; margin-bottom: 24px;
+        }
+
+        .tip-box p { font-size: 0.9rem; color: var(--charcoal); }
+
+        .close-instructions {
+            background: var(--charcoal); color: white; border: none; padding: 12px 24px;
+            border-radius: 100px; cursor: pointer; font-family: inherit; font-size: 0.9rem;
+            margin-top: 16px; transition: background 0.3s ease;
+        }
+
+        .close-instructions:hover { background: var(--sage); }
+
+        .diagram-section { background: var(--sage-pale); margin: 0; max-width: none; }
+        .diagram-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 32px; max-width: 1200px; margin: 0 auto; }
+
+        .diagram-card { background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+
+        .diagram-placeholder {
+            height: 280px; background: linear-gradient(135deg, var(--sage-light), var(--sky));
+            display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem; overflow: hidden;
+        }
+
+        .diagram-card > img { width: 100%; height: 280px; object-fit: cover; }
+
+        .diagram-info { padding: 28px; }
+        .diagram-info h3 { font-size: 1.25rem; margin-bottom: 12px; }
+
+        .diagram-prompt-box { background: var(--sage-pale); border-radius: 12px; padding: 16px; margin-top: 16px; }
+        .diagram-prompt-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sage); font-weight: 600; margin-bottom: 8px; }
+        .diagram-prompt-text { font-size: 0.85rem; color: var(--charcoal-soft); font-style: italic; }
+
+        .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+
+        .tip-card {
+            background: white; border-radius: 20px; padding: 32px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.04); border-left: 4px solid var(--sage);
+            transition: transform 0.3s ease;
+        }
+
+        .tip-card:hover { transform: translateY(-4px); }
+
+        .tip-icon {
+            width: 56px; height: 56px; background: var(--sage-pale); border-radius: 16px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 20px;
+        }
+
+        .tip-card h3 { font-size: 1.25rem; margin-bottom: 12px; }
+        .tip-card p { color: var(--charcoal-soft); font-size: 0.95rem; }
+
+        .resources-section { background: white; }
+        .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+
+        .resource-card { padding: 32px; border: 2px solid var(--sage-pale); border-radius: 20px; transition: all 0.3s ease; }
+        .resource-card:hover { border-color: var(--sage); background: var(--sage-pale); }
+        .resource-card h3 { font-size: 1.125rem; margin-bottom: 8px; }
+        .resource-card p { color: var(--charcoal-soft); font-size: 0.9rem; margin-bottom: 16px; }
+
+        .resource-link { color: var(--sage); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .resource-link:hover { text-decoration: underline; }
+
+        footer { text-align: center; padding: 80px 24px 140px; background: var(--charcoal); color: var(--cream); }
+        footer h2 { color: var(--cream); font-size: 2rem; margin-bottom: 16px; }
+        footer p { color: rgba(255,255,255,0.6); max-width: 500px; margin: 0 auto 32px; }
+        .footer-credits { margin-top: 48px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.875rem; color: rgba(255,255,255,0.4); }
+
+        .comparison-table { width: 100%; border-collapse: collapse; margin-top: 32px; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+        .comparison-table th, .comparison-table td { padding: 20px 24px; text-align: left; border-bottom: 1px solid var(--sage-pale); }
+        .comparison-table th { background: var(--sage); color: white; font-weight: 600; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.03em; }
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .comparison-table tr:hover td { background: var(--sage-pale); }
+        .comparison-table td:first-child { font-weight: 500; }
+
+        .effectiveness-badge { display: inline-block; padding: 4px 12px; border-radius: 100px; font-size: 0.8rem; font-weight: 600; }
+        .effectiveness-badge.high { background: rgba(139, 159, 130, 0.2); color: #5A6B53; }
+        .effectiveness-badge.medium { background: rgba(212, 168, 83, 0.2); color: #8B6914; }
+
+        .hidden { display: none !important; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 900px) {
+            .build-card { grid-template-columns: 1fr; }
+            .build-image { min-height: 200px; }
+            .instructions-content { grid-template-columns: 1fr; padding: 32px 24px; }
+            nav { width: calc(100% - 48px); justify-content: center; }
+            nav a { padding: 10px 12px; font-size: 13px; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-stats { gap: 32px; }
+            .stat-number { font-size: 2.5rem; }
+            .lang-toggle { top: 16px; right: 16px; }
+            section { padding: 80px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="setLanguage('hi')">हिंदी</button>
+    </div>
+
+    <nav>
+        <a href="#home" class="en-text">Home</a><a href="#home" class="hi-text hidden">होम</a>
+        <a href="#truth" class="en-text">Facts</a><a href="#truth" class="hi-text hidden">सच</a>
+        <a href="#builds" class="en-text">Builds</a><a href="#builds" class="hi-text hidden">बनाएं</a>
+        <a href="#tips" class="en-text">Tips</a><a href="#tips" class="hi-text hidden">सुझाव</a>
+        <a href="#resources" class="en-text">Resources</a><a href="#resources" class="hi-text hidden">संसाधन</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-breathing">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+        </div>
+        <h1><span class="en-text">Clean Air, Simple Build</span><span class="hi-text hidden">स्वच्छ हवा, सरल निर्माण</span></h1>
+        <p class="hero-subtitle"><span class="en-text">Peer-reviewed DIY air purifiers that actually work in extreme Indian pollution. Science-backed builds starting at ₹700.</span><span class="hi-text hidden">भारत के भारी प्रदूषण में काम करने वाले वैज्ञानिक रूप से प्रमाणित DIY एयर प्यूरीफायर। ₹700 से शुरू।</span></p>
+        <div class="hero-stats">
+            <div class="stat"><div class="stat-number">97%</div><div class="stat-label"><span class="en-text">PM2.5 Reduction</span><span class="hi-text hidden">PM2.5 कमी</span></div></div>
+            <div class="stat"><div class="stat-number">₹1.8K</div><div class="stat-label"><span class="en-text">Min. Effective Build</span><span class="hi-text hidden">न्यूनतम प्रभावी लागत</span></div></div>
+            <div class="stat"><div class="stat-number">1/10</div><div class="stat-label"><span class="en-text">Cost vs Commercial</span><span class="hi-text hidden">कमर्शियल की तुलना में लागत</span></div></div>
+        </div>
+        <div class="scroll-hint"><span class="en-text">Scroll to learn more</span><span class="hi-text hidden">और जानने के लिए स्क्रॉल करें</span><span>↓</span></div>
+    </section>
+
+    <section class="truth-section" id="truth">
+        <div class="truth-content">
+            <div class="section-header">
+                <h2><span class="en-text">What Works & What Doesn't</span><span class="hi-text hidden">क्या काम करता है और क्या नहीं</span></h2>
+                <p><span class="en-text">Before you spend money, know the science. Some popular "solutions" are complete myths.</span><span class="hi-text hidden">पैसे खर्च करने से पहले विज्ञान जानें। कुछ लोकप्रिय "उपाय" पूरी तरह से मिथक हैं।</span></p>
+            </div>
+            <div class="truth-cards">
+                <div class="truth-card myth">
+                    <div class="truth-icon">🌿</div>
+                    <h3><span class="en-text">Plants for Air Purification</span><span class="hi-text hidden">पौधों से हवा शुद्धि</span></h3>
+                    <p><span class="en-text">The 1989 NASA study tested VOCs, not PM2.5. Smart Air's Beijing testing found "no detectable effect on particulate pollution." Don't waste money here.</span><span class="hi-text hidden">1989 की NASA स्टडी ने VOCs टेस्ट किए, PM2.5 नहीं। यहां पैसे बर्बाद न करें।</span></p>
+                </div>
+                <div class="truth-card myth">
+                    <div class="truth-icon">💧</div>
+                    <h3><span class="en-text">Water Bowls</span><span class="hi-text hidden">पानी के कटोरे</span></h3>
+                    <p><span class="en-text">No scientific mechanism exists for passive water to capture airborne particles. Without forced air circulation, water simply adds humidity and can breed bacteria.</span><span class="hi-text hidden">हवा में मौजूद कणों को पकड़ने के लिए स्थिर पानी का कोई वैज्ञानिक तरीका नहीं है।</span></p>
+                </div>
+                <div class="truth-card works">
+                    <div class="truth-icon">🚪</div>
+                    <h3><span class="en-text">Room Sealing (FREE!)</span><span class="hi-text hidden">कमरा सील करना (मुफ्त!)</span></h3>
+                    <p><span class="en-text">Research shows sealed rooms achieve 2x better purification. Weather-strip gaps, use door draft stoppers, block unused vents. Costs nothing, multiplies effectiveness.</span><span class="hi-text hidden">शोध बताता है सील कमरों में 2 गुना बेहतर शुद्धि होती है। मुफ्त है।</span></p>
+                </div>
+                <div class="truth-card works">
+                    <div class="truth-icon">🔄</div>
+                    <h3><span class="en-text">Fan + HEPA Filter</span><span class="hi-text hidden">पंखा + HEPA फिल्टर</span></h3>
+                    <p><span class="en-text">Thomas Talhelm's Smart Air research proved a simple fan + HEPA achieves 91% PM2.5 reduction—matching ₹70,000+ commercial purifiers during AQI 500+ events.</span><span class="hi-text hidden">Thomas Talhelm की Smart Air रिसर्च ने साबित किया कि साधारण पंखा + HEPA 91% PM2.5 कमी देता है।</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="builds">
+        <div class="section-header">
+            <h2><span class="en-text">Choose Your Build</span><span class="hi-text hidden">अपना बिल्ड चुनें</span></h2>
+            <p><span class="en-text">Three options based on your budget. All backed by research, all with real materials available in India.</span><span class="hi-text hidden">आपके बजट के अनुसार तीन विकल्प।</span></p>
+        </div>
+
+        <div class="budget-filter">
+            <button class="filter-btn active" onclick="filterBuilds('all', this)"><span class="en-text">All Builds</span><span class="hi-text hidden">सभी बिल्ड</span></button>
+            <button class="filter-btn" onclick="filterBuilds('budget', this)"><span class="en-text">Under ₹1,000</span><span class="hi-text hidden">₹1,000 से कम</span></button>
+            <button class="filter-btn" onclick="filterBuilds('effective', this)"><span class="en-text">₹1,800 - ₹2,100</span><span class="hi-text hidden">₹1,800 - ₹2,100</span></button>
+            <button class="filter-btn" onclick="filterBuilds('best', this)"><span class="en-text">Best Value ₹3,399</span><span class="hi-text hidden">सबसे बढ़िया ₹3,399</span></button>
+        </div>
+
+        <div class="builds-grid">
+            <!-- Budget Build -->
+            <div class="build-card" data-tier="budget">
+                <div class="build-image"><img src="diagram_one.png" alt="Budget Build Diagram" /></div>
+                <div class="build-content">
+                    <span class="build-tier"><span class="en-text">Ultra Budget</span><span class="hi-text hidden">अल्ट्रा बजट</span></span>
+                    <div class="build-price">₹700 - ₹1,000</div>
+                    <h3 class="build-title"><span class="en-text">Car Cabin Filter Build</span><span class="hi-text hidden">कार केबिन फिल्टर बिल्ड</span></h3>
+                    <div class="build-effectiveness">
+                        <span style="font-size: 0.875rem;">PM2.5</span>
+                        <div class="effectiveness-bar"><div class="effectiveness-fill" style="width: 50%;"></div></div>
+                        <span class="effectiveness-label">40-60%</span>
+                    </div>
+                    <ul class="build-materials">
+                        <li><span class="en-text">6" Exhaust Fan (local)</span><span class="hi-text hidden">6" एग्जॉस्ट फैन</span><span class="material-price">₹450-550</span></li>
+                        <li><span class="en-text">Car Cabin Filter</span><span class="hi-text hidden">कार केबिन फिल्टर</span><span class="material-price">₹100-200</span></li>
+                        <li><span class="en-text">Duct Tape + Cardboard</span><span class="hi-text hidden">डक्ट टेप + कार्डबोर्ड</span><span class="material-price">₹50-100</span></li>
+                    </ul>
+                    <button class="build-cta instructions-btn" onclick="toggleInstructions('budget')"><span class="en-text">View Instructions</span><span class="hi-text hidden">निर्देश देखें</span> →</button>
+                </div>
+                <div class="instructions-panel" id="instructions-budget">
+                    <div class="instructions-content">
+                        <div class="instructions-main">
+                            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 24px;"><span class="en-text">Build Instructions</span><span class="hi-text hidden">निर्माण निर्देश</span></h3>
+                            <ol class="instructions-steps">
+                                <li><span class="step-number">1</span><div class="step-content"><h4><span class="en-text">Measure Fan Outlet</span><span class="hi-text hidden">फैन आउटलेट मापें</span></h4><p><span class="en-text">Measure your exhaust fan's outlet dimensions. Most 6" fans have a ~150mm diameter outlet.</span><span class="hi-text hidden">अपने एग्जॉस्ट फैन के आउटलेट के आयाम मापें।</span></p></div></li>
+                                <li><span class="step-number">2</span><div class="step-content"><h4><span class="en-text">Cut Cardboard Frame</span><span class="hi-text hidden">कार्डबोर्ड फ्रेम काटें</span></h4><p><span class="en-text">Cut a cardboard piece slightly larger than the filter. Cut a hole matching the fan outlet size in the center.</span><span class="hi-text hidden">फिल्टर से थोड़ा बड़ा कार्डबोर्ड का टुकड़ा काटें।</span></p></div></li>
+                                <li><span class="step-number">3</span><div class="step-content"><h4><span class="en-text">Attach Filter to Frame</span><span class="hi-text hidden">फ्रेम पर फिल्टर लगाएं</span></h4><p><span class="en-text">Use duct tape to securely attach the cabin filter to the cardboard frame. Ensure NO gaps around edges.</span><span class="hi-text hidden">डक्ट टेप से केबिन फिल्टर को कार्डबोर्ड फ्रेम पर लगाएं।</span></p></div></li>
+                                <li><span class="step-number">4</span><div class="step-content"><h4><span class="en-text">Mount to Fan</span><span class="hi-text hidden">फैन पर लगाएं</span></h4><p><span class="en-text">Tape the cardboard+filter assembly to the fan's INTAKE side (back of fan). The fan should PULL air through the filter.</span><span class="hi-text hidden">असेंबली को फैन के INTAKE साइड पर टेप करें।</span></p></div></li>
+                                <li><span class="step-number">5</span><div class="step-content"><h4><span class="en-text">Position & Test</span><span class="hi-text hidden">स्थिति और परीक्षण</span></h4><p><span class="en-text">Place on table or mount to wall. Test airflow with a tissue at the outlet.</span><span class="hi-text hidden">टेबल पर रखें या दीवार पर लगाएं। टिश्यू से एयरफ्लो टेस्ट करें।</span></p></div></li>
+                            </ol>
+                        </div>
+                        <div class="instructions-sidebar">
+                            <div class="warning-box"><h4 style="margin-bottom: 8px; font-weight: 600;"><span class="en-text">⚠️ Limitation</span><span class="hi-text hidden">⚠️ सीमा</span></h4><p><span class="en-text">Car cabin filters are NOT true HEPA. This build only achieves 40-60% PM2.5 reduction.</span><span class="hi-text hidden">कार केबिन फिल्टर असली HEPA नहीं हैं।</span></p></div>
+                            <div class="tip-box"><h4 style="margin-bottom: 8px; font-weight: 600;"><span class="en-text">💡 Pro Tip</span><span class="hi-text hidden">💡 सुझाव</span></h4><p><span class="en-text">Look for "PM2.5 cabin filters" (like AIRADO brand, ₹400-600) for better performance.</span><span class="hi-text hidden">बेहतर प्रदर्शन के लिए "PM2.5 केबिन फिल्टर" देखें।</span></p></div>
+                            <h4><span class="en-text">Where to Buy</span><span class="hi-text hidden">कहां से खरीदें</span></h4>
+                            <p style="font-size: 0.9rem; color: var(--charcoal-soft); margin-bottom: 16px;"><span class="en-text">• Exhaust fan: Local hardware shop<br>• Cabin filter: Auto parts shop<br>• Duct tape: Stationery shop</span><span class="hi-text hidden">• एग्जॉस्ट फैन: लोकल हार्डवेयर शॉप<br>• केबिन फिल्टर: ऑटो पार्ट्स शॉप</span></p>
+                            <button class="close-instructions" onclick="toggleInstructions('budget')"><span class="en-text">Close</span><span class="hi-text hidden">बंद करें</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HEPA Build -->
+            <div class="build-card" data-tier="effective">
+                <div class="build-image"><img src="diagram_two.png" alt="HEPA Build Diagram" /></div>
+                <div class="build-content">
+                    <span class="build-tier"><span class="en-text">Minimum Effective</span><span class="hi-text hidden">न्यूनतम प्रभावी</span></span>
+                    <div class="build-price">₹1,800 - ₹2,100</div>
+                    <h3 class="build-title"><span class="en-text">HEPA Filter Build</span><span class="hi-text hidden">HEPA फिल्टर बिल्ड</span></h3>
+                    <div class="build-effectiveness">
+                        <span style="font-size: 0.875rem;">PM2.5</span>
+                        <div class="effectiveness-bar"><div class="effectiveness-fill" style="width: 90%;"></div></div>
+                        <span class="effectiveness-label">89-91%</span>
+                    </div>
+                    <ul class="build-materials">
+                        <li><span class="en-text">6-8" Exhaust Fan</span><span class="hi-text hidden">6-8" एग्जॉस्ट फैन</span><span class="material-price">₹500-700</span></li>
+                        <li><span class="en-text">Smart Air H12 HEPA</span><span class="hi-text hidden">Smart Air H12 HEPA</span><span class="material-price">₹1,300</span></li>
+                        <li><span class="en-text">Elastic Straps / Tape</span><span class="hi-text hidden">इलास्टिक स्ट्रैप / टेप</span><span class="material-price">₹50-100</span></li>
+                    </ul>
+                    <button class="build-cta instructions-btn" onclick="toggleInstructions('effective')"><span class="en-text">View Instructions</span><span class="hi-text hidden">निर्देश देखें</span> →</button>
+                </div>
+                <div class="instructions-panel" id="instructions-effective">
+                    <div class="instructions-content">
+                        <div class="instructions-main">
+                            <h3 style="font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 24px;"><span class="en-text">Build Instructions</span><span class="hi-text hidden">निर्माण निर्देश</span></h3>
+                            <ol class="instructions-steps">
+                                <li><span class="step-number">1</span><div class="step-content"><h4><span class="en-text">Get the Right HEPA</span><span class="hi-text hidden">सही HEPA लें</span></h4><p><span class="en-text">Order Smart Air H12 HEPA filter from smartairfilters.com/in — most cost-effective genuine HEPA in India at ₹1,300.</span><span class="hi-text hidden">smartairfilters.com/in से Smart Air H12 HEPA फिल्टर ऑर्डर करें।</span></p></div></li>
+                                <li><span class="step-number">2</span><div class="step-content"><h4><span class="en-text">Match Fan to Filter</span><span class="hi-text hidden">फैन को फिल्टर से मैच करें</span></h4><p><span class="en-text">A 6-8" exhaust fan works well. Ensure the fan diameter roughly matches the filter opening.</span><span class="hi-text hidden">6-8" फैन अच्छा काम करता है।</span></p></div></li>
+                                <li><span class="step-number">3</span><div class="step-content"><h4><span class="en-text">Attach with Elastic Straps</span><span class="hi-text hidden">इलास्टिक स्ट्रैप से जोड़ें</span></h4><p><span class="en-text">Use elastic straps to attach the HEPA filter to the fan's INTAKE side. Create an airtight seal.</span><span class="hi-text hidden">HEPA फिल्टर को फैन के INTAKE साइड पर इलास्टिक स्ट्रैप से लगाएं।</span></p></div></li>
+                                <li><span class="step-number">4</span><div class="step-content"><h4><span class="en-text">Seal All Gaps</span><span class="hi-text hidden">सभी गैप सील करें</span></h4><p><span class="en-text">This is CRITICAL. Any gap means unfiltered air bypasses the HEPA. Use tape around edges if needed.</span><span class="hi-text hidden">यह बहुत जरूरी है। कोई भी गैप = बिना फिल्टर हुई हवा।</span></p></div></li>
+                                <li><span class="step-number">5</span><div class="step-content"><h4><span class="en-text">Position in Room</span><span class="hi-text hidden">कमरे में रखें</span></h4><p><span class="en-text">Place in corner with clean air outlet facing room center. Keep 30cm clearance from walls.</span><span class="hi-text hidden">कोने में रखें जिसका आउटलेट कमरे के केंद्र की ओर हो।</span></p></div></li>
+                            </ol>
+                        </div>
+                        <div class="instructions-sidebar">
+                            <div class="tip-box"><h4 style="margin-bottom: 8px; font-weight: 600;"><span class="en-text">✅ This is the Real Deal</span><span class="hi-text hidden">✅ यह असली है</span></h4><p><span class="en-text">This build achieves 89-91% PM2.5 reduction—matching commercial purifiers costing ₹30,000+.</span><span class="hi-text hidden">यह बिल्ड 89-91% PM2.5 कमी देता है।</span></p></div>
+                            <div class="warning-box"><h4 style="margin-bottom: 8px; font-weight: 600;"><span class="en-text">⚠️ Filter Replacement</span><span class="hi-text hidden">⚠️ फिल्टर बदलना</span></h4><p><span class="en-text">Replace HEPA every 3-4 months during pollution season. Annual cost: ₹3,000-4,500. Never wash!</span><span class="hi-text hidden">प्रदूषण सीजन में हर 3-4 महीने में HEPA बदलें। कभी न धोएं!</span></p></div>
+                            <h4><span class="en-text">Where to Buy</span><span class="hi-text hidden">कहां से खरीदें</span></h4>
+                            <p style="font-size: 0.9rem; color: var(--charcoal-soft); margin-bottom: 16px;"><span class="en-text">• HEPA: <a href="https://smartairfilters.com/in" target="_blank" style="color: var(--sage);">smartairfilters.com/in</a><br>• Exhaust fan: Local hardware</span><span class="hi-text hidden">• HEPA: smartairfilters.com/in<br>• फैन: लोकल हार्डवेयर</span></p>
+                            <button class="close-instructions" onclick="toggleInstructions('effective')"><span class="en-text">Close</span><span class="hi-text hidden">बंद करें</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Best Value Build -->
+            <div class="build-card featured" data-tier="best">
+                <div class="build-image"><img src="diagram_three.png" alt="Smart Air Kit" /></div>
+                <div class="build-content">
+                    <span class="build-tier"><span class="en-text">⭐ Best Value</span><span class="hi-text hidden">⭐ सबसे बढ़िया</span></span>
+                    <div class="build-price">₹3,399</div>
+                    <h3 class="build-title"><span class="en-text">Smart Air DIY 1.1 Kit</span><span class="hi-text hidden">Smart Air DIY 1.1 किट</span></h3>
+                    <div class="build-effectiveness">
+                        <span style="font-size: 0.875rem;">PM2.5</span>
+                        <div class="effectiveness-bar"><div class="effectiveness-fill" style="width: 95%;"></div></div>
+                        <span class="effectiveness-label">91-96%</span>
+                    </div>
+                    <ul class="build-materials">
+                        <li><span class="en-text">Complete DIY Kit</span><span class="hi-text hidden">पूरी DIY किट</span><span class="material-price">₹3,399</span></li>
+                        <li><span class="en-text">94 m³/hr CADR, 38W</span><span class="hi-text hidden">94 m³/hr CADR, 38W</span><span class="material-price">—</span></li>
+                        <li><span class="en-text">Covers 150 sq ft</span><span class="hi-text hidden">150 वर्ग फुट कवर करता है</span><span class="material-price">—</span></li>
+                    </ul>
+                    <a href="https://smartairfilters.com/in" target="_blank" class="build-cta"><span class="en-text">Buy Kit</span><span class="hi-text hidden">किट खरीदें</span> →</a>
+                </div>
+            </div>
+        </div>
+
+        <table class="comparison-table">
+            <thead><tr>
+                <th><span class="en-text">Build Option</span><span class="hi-text hidden">बिल्ड विकल्प</span></th>
+                <th><span class="en-text">Cost (₹)</span><span class="hi-text hidden">लागत (₹)</span></th>
+                <th><span class="en-text">PM2.5 Reduction</span><span class="hi-text hidden">PM2.5 कमी</span></th>
+                <th><span class="en-text">Room Size</span><span class="hi-text hidden">कमरे का आकार</span></th>
+            </tr></thead>
+            <tbody>
+                <tr><td><span class="en-text">Car Cabin Filter</span><span class="hi-text hidden">कार केबिन फिल्टर</span></td><td>700-1,000</td><td><span class="effectiveness-badge medium">40-60%</span></td><td><span class="en-text">Small bedroom</span><span class="hi-text hidden">छोटा बेडरूम</span></td></tr>
+                <tr><td><span class="en-text">HEPA Build</span><span class="hi-text hidden">HEPA बिल्ड</span></td><td>1,800-2,100</td><td><span class="effectiveness-badge high">89-91%</span></td><td>15 m²</td></tr>
+                <tr><td><span class="en-text">Smart Air DIY 1.1</span><span class="hi-text hidden">Smart Air DIY 1.1</span></td><td>3,399</td><td><span class="effectiveness-badge high">91-96%</span></td><td>~14 m²</td></tr>
+                <tr><td><span class="en-text">Corsi-Rosenthal Box</span><span class="hi-text hidden">कोर्सी-रोसेंथल बॉक्स</span></td><td>4,000-8,000</td><td><span class="effectiveness-badge high">80-96%</span></td><td>30-40 m²</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section class="diagram-section" id="diagrams">
+        <div class="section-header">
+            <h2><span class="en-text">Understanding the Science</span><span class="hi-text hidden">विज्ञान को समझें</span></h2>
+            <p><span class="en-text">Visual guides to help you understand how DIY purifiers work.</span><span class="hi-text hidden">DIY प्यूरीफायर कैसे काम करते हैं यह समझने के लिए विज़ुअल गाइड।</span></p>
+        </div>
+        <div class="diagram-grid">
+            <div class="diagram-card">
+                <img src="image_four.png" alt="PM2.5 Size Comparison" />
+                <div class="diagram-info"><h3><span class="en-text">PM2.5 Size Comparison</span><span class="hi-text hidden">PM2.5 आकार तुलना</span></h3><p><span class="en-text">Visualize how small PM2.5 particles are compared to human hair.</span><span class="hi-text hidden">PM2.5 कण मानव बाल की तुलना में कितने छोटे हैं।</span></p></div>
+            </div>
+            <div class="diagram-card">
+                <img src="image_five.png" alt="" />
+                <div class="diagram-info"><h3><span class="en-text">Airflow Through HEPA</span><span class="hi-text hidden">HEPA के माध्यम से वायु प्रवाह</span></h3><p><span class="en-text">Cross-section showing how air flows through HEPA filter fibers.</span><span class="hi-text hidden">क्रॉस-सेक्शन दिखाता है कि हवा HEPA फिल्टर फाइबर से कैसे गुजरती है।</span></p>
+                </div>
+            </div>
+            <div class="diagram-card">
+                <img src="image_six.png" alt="" />
+                <div class="diagram-info"><h3><span class="en-text">Room Sealing Guide</span><span class="hi-text hidden">कमरा सीलिंग गाइड</span></h3><p><span class="en-text">Identify and seal common air leak points in Indian homes.</span><span class="hi-text hidden">भारतीय घरों में हवा के रिसाव के सामान्य स्थानों को पहचानें।</span></p>
+                </div>
+            </div>
+            <div class="diagram-card">
+                <img src="image_nine.png" alt="" />
+                <div class="diagram-info"><h3><span class="en-text">Cost vs Effectiveness</span><span class="hi-text hidden">लागत बनाम प्रभावशीलता</span></h3><p><span class="en-text">Chart comparing DIY builds against commercial purifiers on cost-per-CADR.</span><span class="hi-text hidden">DIY बिल्ड और कमर्शियल प्यूरीफायर की लागत तुलना।</span></p>
+                </div>
+            </div>
+            <div class="diagram-card">
+                <img src="image_seven.png" alt="" />
+                <div class="diagram-info"><h3><span class="en-text">Off-Grid Solar Setup</span><span class="hi-text hidden">ऑफ-ग्रिड सोलर सेटअप</span></h3><p><span class="en-text">Wiring diagram for solar-powered purifier during power cuts.</span><span class="hi-text hidden">बिजली कटौती के दौरान सोलर-पावर्ड प्यूरीफायर।</span></p>
+                </div>
+            </div>
+            <div class="diagram-card">
+                <img src="image_eight.png" alt="" />
+                <div class="diagram-info"><h3><span class="en-text">Filter Lifespan Timeline</span><span class="hi-text hidden">फिल्टर जीवनकाल समयरेखा</span></h3><p><span class="en-text">Filter replacement schedule based on Delhi pollution levels.</span><span class="hi-text hidden">दिल्ली प्रदूषण के आधार पर फिल्टर बदलने की अनुसूची।</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tips">
+        <div class="section-header"><h2><span class="en-text">Maximize Your Protection</span><span class="hi-text hidden">अपनी सुरक्षा को अधिकतम करें</span></h2><p><span class="en-text">Simple strategies to get the most out of your DIY purifier.</span><span class="hi-text hidden">अपने DIY प्यूरीफायर से अधिकतम लाभ पाने की रणनीतियाँ।</span></p></div>
+        <div class="tips-grid">
+            <div class="tip-card"><div class="tip-icon">🌙</div><h3><span class="en-text">Prioritize Sleep Hours</span><span class="hi-text hidden">नींद के घंटों को प्राथमिकता दें</span></h3><p><span class="en-text">If electricity is limited, run your purifier during the 8 hours of sleep for maximum health benefit.</span><span class="hi-text hidden">अगर बिजली सीमित है, तो 8 घंटे की नींद के दौरान प्यूरीफायर चलाएं।</span></p></div>
+            <div class="tip-card"><div class="tip-icon">🧹</div><h3><span class="en-text">Clean Pre-Filters Weekly</span><span class="hi-text hidden">प्री-फिल्टर साप्ताहिक साफ करें</span></h3><p><span class="en-text">Clean your pre-filter every 2 weeks during pollution season. Extends HEPA lifespan significantly.</span><span class="hi-text hidden">प्रदूषण के मौसम में हर 2 हफ्ते में प्री-फिल्टर साफ करें।</span></p></div>
+            <div class="tip-card"><div class="tip-icon">📍</div><h3><span class="en-text">Position Matters</span><span class="hi-text hidden">स्थिति मायने रखती है</span></h3><p><span class="en-text">Place purifier in corner with outlet facing center. Keep 30cm clearance from walls.</span><span class="hi-text hidden">प्यूरीफायर को कोने में रखें जिसका आउटलेट केंद्र की ओर हो।</span></p></div>
+            <div class="tip-card"><div class="tip-icon">🎯</div><h3><span class="en-text">Intermittent Strategy</span><span class="hi-text hidden">रुक-रुक कर चलाने की रणनीति</span></h3><p><span class="en-text">Seal room → Run on high for 30-60 min → Switch off. Sealed rooms maintain clean air for hours.</span><span class="hi-text hidden">कमरा सील करें → 30-60 मिनट हाई पर चलाएं → बंद करें।</span></p></div>
+            <div class="tip-card"><div class="tip-icon">🧻</div><h3><span class="en-text">Tissue Test</span><span class="hi-text hidden">टिश्यू टेस्ट</span></h3><p><span class="en-text">Hold a tissue at the outlet—when airflow drops noticeably, it's time for a new filter.</span><span class="hi-text hidden">आउटलेट पर टिश्यू रखें—जब हवा का प्रवाह कम हो, नया फिल्टर लगाएं।</span></p></div>
+            <div class="tip-card"><div class="tip-icon">❌</div><h3><span class="en-text">Never Wash HEPA</span><span class="hi-text hidden">HEPA कभी न धोएं</span></h3><p><span class="en-text">Washing causes 15-23% efficiency loss. It damages fibers and risks mold. Just replace.</span><span class="hi-text hidden">धोने से 15-23% क्षमता कम होती है। बस बदलें।</span></p></div>
+        </div>
+    </section>
+
+    <section class="resources-section" id="resources">
+        <div class="section-header"><h2><span class="en-text">Free Resources</span><span class="hi-text hidden">मुफ्त संसाधन</span></h2><p><span class="en-text">Monitor air quality and buy materials from trusted sources.</span><span class="hi-text hidden">वायु गुणवत्ता की निगरानी करें।</span></p></div>
+        <div class="resources-grid">
+            <div class="resource-card"><h3>CPCB Sameer App</h3><p><span class="en-text">Free government app with hourly AQI updates. Android only.</span><span class="hi-text hidden">प्रति घंटे AQI अपडेट के साथ मुफ्त सरकारी ऐप।</span></p><a href="https://play.google.com/store/apps/details?id=com.sameer" class="resource-link" target="_blank"><span class="en-text">Download</span><span class="hi-text hidden">डाउनलोड करें</span> →</a></div>
+            <div class="resource-card"><h3>CPCB Real-Time AQI</h3><p><span class="en-text">Official government website showing real-time air quality.</span><span class="hi-text hidden">रीयल-टाइम वायु गुणवत्ता दिखाने वाली वेबसाइट।</span></p><a href="https://app.cpcbccr.com/AQI_India/" class="resource-link" target="_blank"><span class="en-text">View Map</span><span class="hi-text hidden">मैप देखें</span> →</a></div>
+            <div class="resource-card"><h3>Smart Air India</h3><p><span class="en-text">Buy genuine HEPA filters and DIY kits with proven effectiveness.</span><span class="hi-text hidden">असली HEPA फिल्टर और DIY किट खरीदें।</span></p><a href="https://smartairfilters.com/in" class="resource-link" target="_blank"><span class="en-text">Shop</span><span class="hi-text hidden">खरीदें</span> →</a></div>
+            <div class="resource-card"><h3>IQAir AirVisual</h3><p><span class="en-text">Global air quality app with detailed forecasts.</span><span class="hi-text hidden">विस्तृत पूर्वानुमान के साथ वैश्विक वायु गुणवत्ता ऐप।</span></p><a href="https://www.iqair.com/air-quality-map" class="resource-link" target="_blank"><span class="en-text">View</span><span class="hi-text hidden">देखें</span> →</a></div>
+            <div class="resource-card"><h3>IndiaMART - Exhaust Fans</h3><p><span class="en-text">Find local suppliers for budget exhaust fans.</span><span class="hi-text hidden">बजट एग्जॉस्ट फैन के लिए सप्लायर खोजें।</span></p><a href="https://www.indiamart.com/exhaust-fans.html" class="resource-link" target="_blank"><span class="en-text">Browse</span><span class="hi-text hidden">ब्राउज़ करें</span> →</a></div>
+            <div class="resource-card"><h3>Thomas Talhelm's Research</h3><p><span class="en-text">Original research papers proving DIY effectiveness.</span><span class="hi-text hidden">DIY की प्रभावशीलता साबित करने वाले शोध पत्र।</span></p><a href="https://smartairfilters.com/en/blog/category/research/" class="resource-link" target="_blank"><span class="en-text">Read</span><span class="hi-text hidden">पढ़ें</span> →</a></div>
+        </div>
+    </section>
+
+    <footer>
+        <h2><span class="en-text">Everyone Deserves Clean Air</span><span class="hi-text hidden">हर किसी को स्वच्छ हवा का हक है</span></h2>
+        <p><span class="en-text">This guide is free and open source. Share it with anyone who needs it.</span><span class="hi-text hidden">यह गाइड मुफ्त है। इसे जरूरतमंदों के साथ साझा करें।</span></p>
+        <div class="footer-credits"><span class="en-text">Made with care for India 🇮🇳</span><span class="hi-text hidden">भारत के लिए प्यार से बनाया गया 🇮🇳</span></div>
+    </footer>
+
+    <script>
+        function setLanguage(lang) {
+            const body = document.body;
+            const enTexts = document.querySelectorAll('.en-text');
+            const hiTexts = document.querySelectorAll('.hi-text');
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            if (lang === 'hi') {
+                body.classList.add('hindi');
+                enTexts.forEach(el => el.classList.add('hidden'));
+                hiTexts.forEach(el => el.classList.remove('hidden'));
+                buttons[1].classList.add('active');
+            } else {
+                body.classList.remove('hindi');
+                enTexts.forEach(el => el.classList.remove('hidden'));
+                hiTexts.forEach(el => el.classList.add('hidden'));
+                buttons[0].classList.add('active');
+            }
+            localStorage.setItem('preferredLang', lang);
+        }
+
+        function filterBuilds(tier, clickedBtn) {
+            const cards = document.querySelectorAll('.build-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            clickedBtn.classList.add('active');
+            cards.forEach(card => {
+                if (tier === 'all' || card.dataset.tier === tier) {
+                    card.style.display = 'grid';
+                    card.style.opacity = '1';
+                    card.style.animation = 'fadeIn 0.4s ease';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function toggleInstructions(tier) {
+            const panel = document.getElementById('instructions-' + tier);
+            panel.classList.toggle('open');
+            if (panel.classList.contains('open')) {
+                setTimeout(() => { panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 100);
+            }
+        }
+
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('preferredLang');
+            if (savedLang) setLanguage(savedLang);
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.animation = 'fadeIn 0.6s ease forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.tip-card, .diagram-card, .resource-card, .truth-card').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        document.querySelectorAll('.build-card').forEach((el, index) => {
+            el.style.opacity = '0';
+            setTimeout(() => {
+                el.style.opacity = '1';
+                el.style.animation = 'fadeIn 0.6s ease forwards';
+            }, 100 + (index * 150));
+        });
+    </script>
+</body>
+</html>
